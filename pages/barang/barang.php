@@ -1,7 +1,7 @@
-<?php 
+<?php
 $title = "Data Barang - Inventori";
 $page_title = "Data Barang";
-include '../../includes/header.php'; 
+include '../../includes/header.php';
 ?>
 <div class="card shadow-sm border-0">
     <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
@@ -17,6 +17,7 @@ include '../../includes/header.php';
                         <th>Nama Barang</th>
                         <th>Kategori</th>
                         <th>Pemasok</th>
+                        <th>Harga Beli</th>
                         <th>Harga Jual</th>
                         <th>Stok</th>
                         <th>Status</th>
@@ -30,10 +31,12 @@ include '../../includes/header.php';
                         <td>Alat Tulis</td>
                         <td>CV Sumber Jaya</td>
                         <td>Rp 2.500</td>
+                        <td>Rp 3.500</td>
                         <td>120</td>
                         <td><span class="badge bg-success rounded-pill px-3">Tersedia</span></td>
                         <td>
-                            <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></button>
+                            <button class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></button>
+                            <button class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></button>
                             <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
                         </td>
                     </tr>
@@ -43,10 +46,12 @@ include '../../includes/header.php';
                         <td>Buku</td>
                         <td>PT Makmur Abadi</td>
                         <td>Rp 3.000</td>
+                        <td>Rp 4.500</td>
                         <td>5</td>
                         <td><span class="badge bg-danger rounded-pill px-3">Menipis</span></td>
                         <td>
-                            <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></button>
+                             <button class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></button>
+                            <button class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></button>
                             <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
                         </td>
                     </tr>

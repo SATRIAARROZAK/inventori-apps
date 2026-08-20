@@ -32,10 +32,8 @@
 </div> -->
 
 <?php
-// 1. Tentukan Base URL (Sesuaikan 'inventori-apps' dengan nama folder project Anda di htdocs)
 $base_url = "/Dashboard_Inventori_Bootstrap/"; 
 
-// 2. Ambil nama file saat ini untuk menyalakan menu yang aktif
 $current_page = basename($_SERVER['PHP_SELF']);
 ?>
 
@@ -46,12 +44,10 @@ $current_page = basename($_SERVER['PHP_SELF']);
     </div>
     
     <div class="nav flex-column">
-        <!-- Dashboard ada di luar -->
         <a href="<?= $base_url ?>dashboard.php" class="<?= ($current_page == 'dashboard.php') ? 'active' : '' ?>">
             <i class="bi bi-speedometer2 icon"></i> Dashboard
         </a>
        
-        <!-- Menu lainnya ada di dalam folder pages -->
         <a href="<?= $base_url ?>pages/barang/barang.php" class="<?= ($current_page == 'barang.php') ? 'active' : '' ?>">
             <i class="bi bi-box icon"></i> Barang
         </a>
@@ -68,8 +64,7 @@ $current_page = basename($_SERVER['PHP_SELF']);
             <i class="bi bi-arrow-left-right icon"></i> Transaksi Stok
         </a>
         
-        <!-- Karena ini hanya file, bukan dalam folder khusus, href disesuaikan -->
-        <a href="<?= $base_url ?>pages/laporan.php" class="<?= ($current_page == 'laporan.php') ? 'active' : '' ?>">
+        <a href="<?= $base_url ?>laporan.php" class="<?= ($current_page == 'laporan.php') ? 'active' : '' ?>">
             <i class="bi bi-file-earmark-text icon"></i> Laporan
         </a>
         
