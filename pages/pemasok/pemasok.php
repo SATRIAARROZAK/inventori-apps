@@ -1,7 +1,7 @@
 <?php 
 $title = "Data Pemasok - Inventori";
 $page_title = "Data Pemasok";
-include 'includes/header.php'; 
+include '../../includes/header.php'; 
 ?>
 <div class="card shadow-sm border-0">
     <div class="card-body text-center py-5">
@@ -10,4 +10,4 @@ include 'includes/header.php';
         <p class="text-muted">Halaman ini digunakan untuk mengelola data supplier/pemasok barang.</p>
     </div>
 </div>
-<?php include 'includes/footer.php'; ?>
+<?php include '../../includes/footer.php'; ?>

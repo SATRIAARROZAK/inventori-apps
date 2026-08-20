@@ -1,7 +1,7 @@
 <?php 
 $title = "Data Barang - Inventori";
 $page_title = "Data Barang";
-include 'includes/header.php'; 
+include '../../includes/header.php'; 
 ?>
 <div class="card shadow-sm border-0">
     <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
@@ -55,4 +55,4 @@ include 'includes/header.php';
         </div>
     </div>
 </div>
-<?php include 'includes/footer.php'; ?>
+<?php include '../../includes/footer.php'; ?>
