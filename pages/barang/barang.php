@@ -1,4 +1,17 @@
 <?php
+include '../../config/database.php';
+include '../../classes/barang.php';
+$db = (new Database())->getConnection();
+$barang = new Barang($db);
+
+// Logika Delete
+if (isset($_GET['delete'])) {
+    $barang->kode_barang = $_GET['delete'];
+    $barang->delete();
+    header("Location: barang.php");
+}
+$stmt = $barang->read();
+
 $title = "Data Barang - Inventori";
 $page_title = "Data Barang";
 include '../../includes/header.php';
@@ -13,6 +26,7 @@ include '../../includes/header.php';
             <table class="table table-hover align-middle border">
                 <thead class="table-light">
                     <tr>
+                        <th>No</th>
                         <th>Kode</th>
                         <th>Nama Barang</th>
                         <th>Kategori</th>
@@ -25,36 +39,43 @@ include '../../includes/header.php';
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td><span class="text-primary fw-medium">BRG-001</span></td>
-                        <td>Pensil 2B Faber Castell</td>
-                        <td>Alat Tulis</td>
-                        <td>CV Sumber Jaya</td>
-                        <td>Rp 2.500</td>
-                        <td>Rp 3.500</td>
-                        <td>120</td>
-                        <td><span class="badge bg-success rounded-pill px-3">Tersedia</span></td>
-                        <td>
-                            <button class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></button>
-                            <button class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></button>
-                            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td><span class="text-primary fw-medium">BRG-002</span></td>
-                        <td>Buku Tulis 38 Lembar</td>
-                        <td>Buku</td>
-                        <td>PT Makmur Abadi</td>
-                        <td>Rp 3.000</td>
-                        <td>Rp 4.500</td>
-                        <td>5</td>
-                        <td><span class="badge bg-danger rounded-pill px-3">Menipis</span></td>
-                        <td>
-                             <button class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></button>
-                            <button class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></button>
-                            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
-                        </td>
-                    </tr>
+                    <?php
+                    $no = 1; // Inisialisasi variabel penomoran
+                    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)):
+                    ?>
+                        <tr>
+                            <td><?= $no++ ?></td> <!-- Cetak nomor lalu tambah 1 -->
+                            <td><?= $row['kode_barang'] ?></td>
+                            <td><?= $row['nama_barang'] ?></td>
+                            <td><?= $row['kategori'] ?></td>
+                            <td><?= $row['pemasok'] ?></td>
+                            <!-- Format Rupiah -->
+                            <td>Rp <?= number_format($row['harga_beli'], 0, ',', '.') ?></td>
+                            <td>Rp <?= number_format($row['harga_jual'], 0, ',', '.') ?></td>
+                            <td><?= $row['stok'] ?></td>
+                            <td>
+                                <!-- Logika Status Stok -->
+                                <?php
+                                if ($row['stok'] == 0) {
+                                    echo '<span class="badge bg-danger rounded-pill px-3">Kosong</span>';
+                                } elseif ($row['stok'] <= 10) {
+                                    echo '<span class="badge bg-warning text-dark rounded-pill px-3">Menipis</span>';
+                                } elseif ($row['stok'] > 10 && $row['stok'] <= 50) {
+                                    echo '<span class="badge bg-info text-dark rounded-pill px-3">Cukup</span>'; // Jembatan nilai 11-50
+                                } else {
+                                    // Stok > 50
+                                    echo '<span class="badge bg-success rounded-pill px-3">Tersedia</span>';
+                                }
+                                ?>
+                            </td>
+                            <td>
+                                <!-- Tombol Aksi yang sudah berfungsi -->
+                                <a href="detail_barang.php?id=<?= $row['kode_barang'] ?>" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></a>
+                                <a href="edit_barang.php?id=<?= $row['kode_barang'] ?>" class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></a>
+                                <a href="barang.php?delete=<?= $row['kode_barang'] ?>" onclick="return confirm('Anda yakin ingin menghapus data ini?')" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+                            </td>
+                        </tr>
+                    <?php endwhile; ?>
                 </tbody>
             </table>
         </div>
